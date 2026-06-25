@@ -461,6 +461,13 @@ function toggleAudio() {
     AppState.audioSynth.gainNode.gain.setTargetAtTime(0.35, AppState.audioContext.currentTime, 0.5);
     // Play the soundtrack song
     if (songEl) {
+      // Start the track from the 27 second mark (only on the very first play,
+      // so pausing/resuming continues from where it left off)
+      if (songEl.currentTime < 27) {
+        try {
+          songEl.currentTime = 27;
+        } catch (e) {}
+      }
       const playPromise = songEl.play();
       if (playPromise && typeof playPromise.catch === 'function') {
         playPromise.catch(() => {});
