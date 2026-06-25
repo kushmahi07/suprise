@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="A cinematic, interactive 3D birthday journey tracing memories and count-downs down to the grand finale.">
+  <title>A Golden Journey — Birthday Surprise</title>
+
+  <!-- Premium Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Outfit:wght@200;300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Premium Loader Screen -->
+  <div id="loader" class="loader-container">
+    <div class="loader-content">
+      <h1 class="loader-logo">M Y &nbsp; L O V E</h1>
+      <div class="loader-spinner-wrap">
+        <div class="loader-spinner"></div>
+      </div>
+      <p class="loader-text">Wrapping your birthday surprise with love...</p>
+    </div>
+  </div>
+
+  <!-- Global Particle Canvas Background (Shared environment) -->
+  <canvas id="ambient-bg-canvas"></canvas>
+
+  <!-- Global Audio Player Toggle -->
+  <button id="audio-toggle" class="audio-btn" aria-label="Toggle Background Music">
+    <span class="visualizer-bar bar-1"></span>
+    <span class="visualizer-bar bar-2"></span>
+    <span class="visualizer-bar bar-3"></span>
+    <span class="visualizer-bar bar-4"></span>
+    <span class="visualizer-text">SOUND ON</span>
+  </button>
+
+  <!-- Main Floating Side Timeline Navigation -->
+  <nav class="timeline-nav" id="timeline-navigation">
+    <div class="timeline-line">
+      <div class="timeline-progress" id="timeline-progress-bar"></div>
+    </div>
+    <div class="timeline-nodes-container">
+      <!-- Generated programmatically, but structured logically -->
+      <button class="timeline-node active" data-day="1" id="node-day-1">
+        <span class="node-dot"></span>
+        <span class="node-label">JUN 23 <span class="node-status">LAUNCH</span></span>
+      </button>
+      <button class="timeline-node" data-day="2" id="node-day-2">
+        <span class="node-dot"></span>
+        <span class="node-label">JUN 24 <span class="node-status">MESSAGE</span></span>
+      </button>
+      <button class="timeline-node" data-day="3" id="node-day-3">
+        <span class="node-dot"></span>
+        <span class="node-label">JUN 25 <span class="node-status">MEMORIES</span></span>
+      </button>
+      <button class="timeline-node" data-day="4" id="node-day-4">
+        <span class="node-dot"></span>
+        <span class="node-label">JUN 26 <span class="node-status">CONSTELLATION</span></span>
+      </button>
+      <button class="timeline-node" data-day="5" id="node-day-5">
+        <span class="node-dot"></span>
+        <span class="node-label">JUN 27 <span class="node-status">COUNTDOWN</span></span>
+      </button>
+      <button class="timeline-node" data-day="6" id="node-day-6">
+        <span class="node-dot"></span>
+        <span class="node-label">JUN 28 <span class="node-status">FINALE</span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Screen Content Manager -->
+  <main class="content-manager">
+
+    <!-- LOCKED GATE STATE (Displays when selecting a locked day) -->
+    <section id="locked-screen" class="view-section hidden">
+      <div class="glass-container locked-panel">
+        <div class="padlock-wrapper">
+          <!-- Holographic 3D Canvas Padlock Target -->
+          <canvas id="padlock-canvas" class="padlock-3d"></canvas>
+          <div class="holo-glow"></div>
+        </div>
+        <h2 class="locked-title uppercase gold-gradient-text">Temporal Security Active</h2>
+        <p class="locked-desc">My love, a little surprise awaits you. This page will open at midnight and reveal
+          something special. 🌹🌙<span id="locked-date-text" style="display:none;"></span></p>
+
+        <div class="countdown-display">
+          <div class="countdown-item">
+            <span id="lock-hours" class="countdown-num">00</span>
+            <span class="countdown-unit">Hours</span>
+          </div>
+          <div class="countdown-item">
+            <span id="lock-mins" class="countdown-num">00</span>
+            <span class="countdown-unit">Mins</span>
+          </div>
+          <div class="countdown-item">
+            <span id="lock-secs" class="countdown-num">00</span>
+            <span class="countdown-unit">Secs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 1: June 23 -->
+    <section id="day-1-section" class="view-section active-view">
+      <div class="scene-container" id="day-1-canvas-container">
+        <!-- Three.js envelope rendered here (now visible through right crystal area) -->
+      </div>
+
+      <div class="overlay-content" id="day-1-content">
+        <!-- Hero side-by-side layout: card (left 60%) + crystal (right 40%) -->
+        <div class="chapter-layout" id="day-1-initial-layout">
+          <div class="chapter-card-area">
+            <div class="glass-card welcome-card animate-fade-in">
+              <h2 class="cinzel gold-gradient-text section-title">Chapter I: The Magic Begins</h2>
+              <p class="intro-p">The countdown has begun. Five days from now, we'll celebrate the most beautiful chapter
+                of all—your birthday. But before we reach that day, I want to take you on a journey through our
+                memories, my feelings,and pieces of my heart throughout this magical journey.</p>
+            </div>
+          </div>
+          <div class="chapter-crystal-area" id="crystal-hero-viewport">
+            <div class="crystal-ambient-glow"></div>
+          </div>
+        </div>
+
+        <div id="day-1-reveal-content" class="reveal-content-box hidden">
+          <h3 class="playfair gold-gradient-text gallery-header">Collected Chapters of Us</h3>
+          <div class="gallery-grid">
+            <div class="gallery-item tilt-element" style="background-image: url('assets/memory1.jpg');">
+              <div class="gallery-item-overlay">
+                <span class="gallery-tag">Timeless Grace</span>
+                <p class="gallery-caption">Seeing you shine in your traditional elegance leaves me absolutely
+                  breathless; you are my definition of perfection.</p>
+              </div>
+            </div>
+            <div class="gallery-item tilt-element" style="background-image: url('assets/memory2.jpg');">
+              <div class="gallery-item-overlay">
+                <span class="gallery-tag">Captivating Glances</span>
+                <p class="gallery-caption">Just one look from those beautiful eyes and a hint of your sweet smile is
+                  enough to melt my entire world.</p>
+              </div>
+            </div>
+            <div class="gallery-item tilt-element" style="background-image: url('assets/memory3.jpg');">
+              <div class="gallery-item-overlay">
+                <span class="gallery-tag">Midnight Magic</span>
+                <p class="gallery-caption">Dressed in classic black, you exude an effortless charm that keeps my heart
+                  completely captivated.</p>
+              </div>
+            </div>
+            <div class="gallery-item tilt-element" style="background-image: url('assets/memory4.jpg');">
+              <div class="gallery-item-overlay">
+                <span class="gallery-tag">Poetic Horizons</span>
+                <p class="gallery-caption">As you lose yourself in thought by the ancient window, I find myself
+                  completely lost in your quiet, serene beauty.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 2: June 24 -->
+    <section id="day-2-section" class="view-section hidden">
+      <div class="scene-container" id="day-2-canvas-container">
+        <!-- Three.js message-in-bottle rendered here (visible through right area) -->
+      </div>
+      <div class="overlay-content" id="day-2-content">
+        <div class="chapter-layout" id="day-2-initial-layout">
+          <div class="chapter-card-area">
+            <div class="glass-card welcome-card" id="day-2-intro-card">
+              <h2 class="cinzel gold-gradient-text section-title">Chapter II: The Story of Moments</h2>
+              <p class="intro-p">Time slows down when it comes to celebrating you. Floating on the horizon of your
+                birthday week, this scroll holds a melody of words meant to make you smile today. Open the bottle and
+                let the magic begin...</p>
+            </div>
+          </div>
+          <div class="chapter-crystal-area" id="day-2-hero-viewport">
+            <div class="crystal-ambient-glow"></div>
+          </div>
+        </div>
+        <div id="day-2-message-box" class="letter-overlay hidden">
+          <div class="letters-container" id="kinetic-text-container">
+            <!-- Text lines will render here dynamically and react to mouse movements -->
+          </div>
+          <p class="kinetic-hint">Hover your cursor over the text to feel the words ripple.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 3: June 25 -->
+    <section id="day-3-section" class="view-section hidden">
+      <div class="scene-container" id="day-3-canvas-container">
+        <!-- Three.js Memory Book / Polaroid Camera here (visible through right area) -->
+      </div>
+      <div class="overlay-content" id="day-3-content">
+        <div class="chapter-layout" id="day-3-initial-layout">
+          <div class="chapter-card-area">
+            <div class="glass-card welcome-card" id="day-3-intro-card">
+              <h2 class="cinzel gold-gradient-text section-title">Chapter III: The Memory Book</h2>
+              <p class="intro-p">Memories are pages in our book. Click the floating memory book on the right to flip
+                through the pages of our favorite stories.</p>
+            </div>
+          </div>
+          <div class="chapter-crystal-area" id="day-3-hero-viewport">
+            <div class="crystal-ambient-glow"></div>
+          </div>
+        </div>
+        <div id="day-3-slides-container" class="slides-overlay-container">
+          <!-- Slide overlays are toggled when page is flipped in 3D -->
+          <div class="book-spread">
+            <div class="book-page left-page">
+              <div class="page-inner">
+                <span id="left-page-index" class="page-number">PAGE 1</span>
+                <div class="left-page-img" id="left-slide-img" style="background-image: url('assets/memory5.jpg');">
+                </div>
+                <h4 id="left-page-title" class="playfair">A Cozy Cafe Journey</h4>
+                <p id="left-page-text" class="page-copy">Warm coffee, soft laughter, and the gentle glow of a day that
+                  felt like it belonged only to us.</p>
+              </div>
+            </div>
+            <div class="book-page right-page">
+              <div class="page-inner">
+                <div class="slide-card-img" id="slide-img" style="background-image: url('assets/memory5.jpg');"></div>
+                <div class="slide-card-body">
+                  <span id="slide-index-label" class="slide-index">PAGE 1</span>
+                  <h4 id="slide-title" class="playfair">A Radiant Reflection</h4>
+                  <p id="slide-text" class="page-copy">A beautiful reflection of the one who holds my heart, shining
+                    brighter than any outfit ever could.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slides-nav">
+            <button class="slide-nav-btn prev-btn" id="slide-prev-btn"><i class="fas fa-chevron-left"></i>
+              <span>Prev</span></button>
+            <span class="slide-page-indicator" id="slide-page-indicator">1 / 4</span>
+            <button class="slide-nav-btn next-btn" id="slide-next-btn"><span>Next</span> <i
+                class="fas fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 4: June 26 -->
+    <section id="day-4-section" class="view-section hidden">
+      <div class="scene-container" id="day-4-canvas-container">
+        <!-- Three.js Starry Galaxy Constellation here (visible through right area) -->
+      </div>
+      <div class="overlay-content" id="day-4-content">
+        <div class="chapter-layout" id="day-4-initial-layout">
+          <div class="chapter-card-area">
+            <div class="glass-card welcome-card" id="day-4-intro-card">
+              <h2 class="cinzel gold-gradient-text section-title">Chapter IV: The Celestial Canopy</h2>
+              <p class="intro-p">Look up into the cosmos. A constellation of my deepest devotion has been written in the
+                stars just for you. Gently spin our galaxy and touch the five glowing lights to reveal the hidden
+                whispers of my soul and the eternal promises my heart makes to yours.</p>
+            </div>
+          </div>
+          <div class="chapter-crystal-area" id="day-4-hero-viewport">
+            <div class="crystal-ambient-glow"></div>
+          </div>
+        </div>
+        <!-- Card to show details of clicked star -->
+        <div id="star-message-backdrop" class="star-modal-backdrop"></div>
+        <div id="star-message-card" class="glass-card star-card-detail hidden">
+          <button class="close-star-btn" id="close-star-card"><i class="fas fa-times"></i></button>
+          <span class="star-accent-badge"><i class="fas fa-star"></i> <span id="star-name-text">Polaris</span></span>
+          <p id="star-desc-text" class="playfair">A beautiful hidden wish will manifest here once you click a glowing
+            node.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 5: June 27 -->
+    <section id="day-5-section" class="view-section hidden">
+      <div class="scene-container" id="day-5-canvas-container">
+        <!-- Countdown overlay first, then spotlight cake scene (visible through right area) -->
+      </div>
+      <div class="overlay-content" id="day-5-content">
+        <div class="chapter-layout" id="day-5-initial-layout">
+          <div class="chapter-card-area">
+            <!-- Interactive Eve Countdown Overlay -->
+            <div id="eve-countdown-container" class="glass-card countdown-eve-card">
+              <h2 class="cinzel gold-gradient-text section-title">The Eve of Celebration</h2>
+              <p class="intro-p">Midnight is drawing near, and the universe is holding its breath. At the very first
+                stroke of twelve, a beautiful new chapter of your life begins. Let the clock tick away the old seconds,
+                because the exact moment the day changes, my heart will celebrate the most precious blessing it has ever
+                known—the day you came into this world.</p>
+              <div class="ticking-clock">
+                <span id="eve-hours">00</span>:<span id="eve-mins">00</span>:<span id="eve-secs">00</span>
+              </div>
+              <!-- Simulation trigger button -->
+              <button id="trigger-midnight-btn" class="gold-pulse-btn">Simulate Midnight Transition</button>
+            </div>
+          </div>
+          <div class="chapter-crystal-area" id="day-5-hero-viewport">
+            <div class="crystal-ambient-glow"></div>
+          </div>
+        </div>
+
+        <!-- Birthday Cake UI Overlay (Hidden initially, shown when candles are lit) -->
+        <div id="cake-interaction-overlay" class="cake-overlay hidden">
+          <div class="glass-card instruction-card">
+            <h3 class="cinzel gold-gradient-text">Make a Wish</h3>
+            <p id="candle-prompt-text">Drag your cursor or swipe over the burning candle flames to blow them out!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY 6: June 28 -->
+    <section id="day-6-section" class="view-section hidden">
+      <div class="scene-container" id="day-6-canvas-container">
+        <!-- Celebration 3D Confetti and balloon particle streams -->
+      </div>
+      <div class="overlay-content" id="day-6-content">
+        <div class="grand-finale-wrapper">
+          <div class="glowing-header">
+            <h1 class="birthday-title animate-bounce-slow gold-gradient-text uppercase">Happy Birthday!</h1>
+            <p class="grand-subtitle font-cinzel">JUNE 28 — Birthday Day for Special Person</p>
+          </div>
+
+          <div class="finale-layout">
+            <!-- Final Birthday Scroll/Letter Card -->
+            <div class="glass-card final-letter-card scrollable-card">
+              <h3 class="playfair gold-gradient-text letter-title">To an Extraordinary Soul,</h3>
+              <div class="letter-body">
+                <p>Happy birthday to the sweetest, most lovely person I’ve ever met. You brought vibrant color and light
+                  into my dark life, making me feel alive and lifting me up whenever I’m down. You aren't just my
+                  partner; you are the center of my universe. I am so grateful to your parents for raising such a tough,
+                  happy-go-lucky lady. Thank you for coming into this world and becoming the best thing that has ever
+                  happened to me.
+                </p>
+                <p>You are my ultimate treasure, and being around you makes me feel incredibly special. We’ve already
+                  achieved so much together, taking me places I never could have reached on my own. No matter what
+                  obstacles the year ahead brings, I know how resilient you are. Please remember that your family,
+                  friends, and I will always be right by your side, rooting for you every single step of the way.</p>
+                <p>May God fulfill all your heart's desires, keep you safe from harm, and give you the strength to
+                  cherish your many blessings. I wish you a beautiful day full of smiles and a lifetime of fantastic
+                  experiences. You deserve all the joy in the world today and always. Cheers to your day, and cheers to
+                  many more memories together!</p>
+                <p class="letter-sign">With all my love,</p>
+              </div>
+            </div>
+
+            <!-- Summary Collage Dashboard -->
+            <div class="collage-dashboard">
+              <div class="collage-item" data-goto-day="1">
+                <div class="collage-icon"><i class="fas fa-camera-retro"></i></div>
+                <span>Day 1 Gallery</span>
+              </div>
+              <div class="collage-item" data-goto-day="2">
+                <div class="collage-icon"><i class="fas fa-envelope-open-text"></i></div>
+                <span>Day 2 Letter</span>
+              </div>
+              <div class="collage-item" data-goto-day="3">
+                <div class="collage-icon"><i class="fas fa-book-open"></i></div>
+                <span>Day 3 Journal</span>
+              </div>
+              <div class="collage-item" data-goto-day="4">
+                <div class="collage-icon"><i class="fas fa-star-and-crescent"></i></div>
+                <span>Day 4 Stars</span>
+              </div>
+              <div class="collage-item" data-goto-day="5">
+                <div class="collage-icon"><i class="fas fa-birthday-cake"></i></div>
+                <span>Day 5 Cake</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Closing memory photographs -->
+          <div class="finale-photo-strip">
+            <div class="finale-photo" style="background-image: url('assets/memory9.jpg');" aria-label="A cherished memory"></div>
+            <div class="finale-photo" style="background-image: url('assets/memory10.jpg');" aria-label="A cherished memory"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Debug Date Bypass Panel (Extremely useful for review & testing) -->
+  <div id="debug-bypass-panel" class="debug-panel-container">
+    <button id="debug-toggle-btn" class="debug-toggle" aria-label="Toggle Debug Tools"><i
+        class="fas fa-cog"></i></button>
+    <div class="debug-content hidden" id="debug-settings">
+      <h4>Date Gating Override</h4>
+      <p>Use these buttons to instantly unlock dates for testing.</p>
+      <div class="debug-btn-grid">
+        <button class="debug-day-btn" data-set-day="1">Day 1 (Jun 23)</button>
+        <button class="debug-day-btn" data-set-day="2">Day 2 (Jun 24)</button>
+        <button class="debug-day-btn" data-set-day="3">Day 3 (Jun 25)</button>
+        <button class="debug-day-btn" data-set-day="4">Day 4 (Jun 26)</button>
+        <button class="debug-day-btn" data-set-day="5">Day 5 (Jun 27)</button>
+        <button class="debug-day-btn" data-set-day="6">Day 6 (Jun 28)</button>
+      </div>
+      <div class="debug-status">Simulating: <span id="debug-simulated-date">Actual Time</span></div>
+      <button id="debug-reset-btn" class="debug-reset-btn">Reset to Current Time</button>
+    </div>
+  </div>
+
+  <!-- CDN scripts -->
+  <!-- Load Three.js (r128) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <!-- Load GSAP (GreenSock Animation Platform) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <!-- Load Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="three-scenes.js"></script>
+  <script src="app.js"></script>
+
+</body>
+
+</html>

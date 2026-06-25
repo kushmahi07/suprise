@@ -1,0 +1,2294 @@
+/* ==========================================================================
+   Obsidian & Gold Luxury Design System
+   ========================================================================== */
+
+:root {
+  --bg-obsidian: #05050e;
+  --bg-obsidian-rgb: 5, 5, 14;
+  --bg-card-glass: rgba(13, 13, 27, 0.65);
+  
+  /* Metallic Accents */
+  --gold-primary: #d4af37;
+  --gold-glow: rgba(212, 175, 55, 0.4);
+  --gold-bright: #f9e8a2;
+  --gold-dark: #aa8c2c;
+  
+  --rose-gold: #c48b9f;
+  --rose-gold-glow: rgba(196, 139, 159, 0.4);
+  --rose-gold-dark: #9c6074;
+  
+  --text-primary: #f0f0f5;
+  --text-secondary: #a0a0b8;
+  --border-gold: rgba(212, 175, 55, 0.25);
+  --border-glass: rgba(255, 255, 255, 0.05);
+
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Outfit', sans-serif;
+  --font-display: 'Cinzel', serif;
+  
+  --transition-smooth: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Reset & Scrollbar */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+}
+
+.hidden {
+  display: none !important;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
+
+/* Background Ambient Canvas */
+#ambient-bg-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Typography & Utilities
+   ========================================================================== */
+
+.cinzel { font-family: var(--font-display); }
+.playfair { font-family: var(--font-serif); }
+.sans { font-family: var(--font-sans); }
+
+.uppercase { text-transform: uppercase; letter-spacing: 0.15em; }
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-primary) 50%, var(--gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.rose-gradient-text {
+  background: linear-gradient(135deg, #fff 0%, var(--rose-gold) 60%, var(--rose-gold-dark) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ==========================================================================
+   Premium Loader Screen
+   ========================================================================== */
+
+.loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-obsidian);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.loader-container.fade-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-content {
+  text-align: center;
+}
+
+.loader-logo {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  letter-spacing: 0.4em;
+  margin-bottom: 2rem;
+  background: linear-gradient(135deg, #ffffff 0%, var(--gold-primary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: logo-glow 3s infinite ease-in-out;
+}
+
+.loader-spinner-wrap {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 2rem;
+}
+
+.loader-spinner {
+  width: 100%;
+  height: 100%;
+  border: 2px solid rgba(255, 255, 255, 0.03);
+  border-top: 2px solid var(--gold-primary);
+  border-bottom: 2px solid var(--rose-gold);
+  border-radius: 50%;
+  animation: spin 1.5s linear infinite;
+}
+
+.loader-text {
+  font-family: var(--font-sans);
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Floating Audio Player
+   ========================================================================== */
+
+.audio-btn {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  background: rgba(13, 13, 27, 0.5);
+  border: 1px solid var(--border-gold);
+  border-radius: 40px;
+  padding: 0.6rem 1.2rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  z-index: 100;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  transition: var(--transition-smooth);
+}
+
+.audio-btn:hover {
+  background: rgba(212, 175, 55, 0.1);
+  box-shadow: 0 4px 25px var(--gold-glow);
+  transform: translateY(-2px);
+}
+
+.visualizer-bar {
+  display: inline-block;
+  width: 3px;
+  height: 15px;
+  background-color: var(--gold-primary);
+  border-radius: 2px;
+  transform: scaleY(0.2);
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+}
+
+.audio-playing .bar-1 { animation: soundWave 1.2s ease infinite alternate; }
+.audio-playing .bar-2 { animation: soundWave 0.8s ease infinite alternate 0.2s; }
+.audio-playing .bar-3 { animation: soundWave 1.5s ease infinite alternate 0.4s; }
+.audio-playing .bar-4 { animation: soundWave 1.0s ease infinite alternate 0.1s; }
+
+.visualizer-text {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Floating Side Timeline Navigation
+   ========================================================================== */
+
+.timeline-nav {
+  position: fixed;
+  left: 3rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 350px;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.05);
+  z-index: -1;
+  border-radius: 2px;
+}
+
+.timeline-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0%;
+  background: linear-gradient(to bottom, var(--gold-primary), var(--rose-gold));
+  transition: height 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 10px var(--gold-primary);
+}
+
+.timeline-nodes-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  align-items: center;
+}
+
+.timeline-node {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  outline: none;
+}
+
+.node-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: var(--transition-smooth);
+  box-shadow: 0 0 0 rgba(212, 175, 55, 0);
+}
+
+/* Hover and Active Node styles */
+.timeline-node:hover .node-dot {
+  background-color: var(--gold-primary);
+  box-shadow: 0 0 12px var(--gold-primary);
+  transform: scale(1.3);
+}
+
+.timeline-node.active .node-dot {
+  background-color: var(--gold-primary);
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 18px var(--gold-primary), 0 0 0 6px rgba(212, 175, 55, 0.15);
+  transform: scale(1.4);
+}
+
+.timeline-node.completed .node-dot {
+  background-color: var(--rose-gold);
+  box-shadow: 0 0 10px var(--rose-gold-glow);
+}
+
+.timeline-node.locked .node-dot {
+  background-color: rgba(13, 13, 27, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.timeline-node.locked::after {
+  content: '\f023';
+  font-family: 'Font Awesome 6 Free';
+  font-weight: 900;
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.4);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* Node Hover Labels */
+.node-label {
+  position: absolute;
+  left: 35px;
+  background: var(--bg-card-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: 4px;
+  padding: 0.3rem 0.6rem;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-10px);
+  transition: var(--transition-smooth);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.timeline-node:hover .node-label {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.node-status {
+  font-size: 0.55rem;
+  color: var(--gold-primary);
+  font-weight: 700;
+}
+
+.timeline-node.locked:hover .node-status {
+  color: #ef4444;
+}
+
+/* ==========================================================================
+   Screen/Content Manager & Layouts
+   ========================================================================== */
+
+.content-manager {
+  position: relative;
+  z-index: 10;
+  width: 100vw;
+  height: 100vh;
+}
+
+.view-section {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: opacity 0.8s ease-in-out, visibility 0.8s ease-in-out;
+  overflow: hidden;
+}
+
+.view-section.hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  display: flex !important; /* Override generic .hidden, use opacity transition */
+}
+
+/* 3D Scene Background Element in each section */
+.scene-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  cursor: pointer;
+}
+
+.scene-container canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Mobile: nudge the 3D hero objects (diamond / bottle / book) lower into the
+   open space beneath the chapter card so they sit clear of the text. Click
+   raycasting uses getBoundingClientRect, so this visual shift keeps taps accurate. */
+@media (max-width: 768px) {
+  #day-1-canvas-container,
+  #day-2-canvas-container,
+  #day-3-canvas-container {
+    transform: translateY(12%);
+  }
+}
+
+/* Desktop: the Day 3 memory book renders centered and overlaps the chapter
+   card — shift it into the right viewport area, beside the card. */
+@media (min-width: 1025px) {
+  #day-3-canvas-container {
+    transform: translateX(13%);
+  }
+}
+
+/* Glassmorphism containers */
+.glass-card {
+  background: var(--bg-card-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 2.5rem;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.05),
+              0 0 1px 1px rgba(212, 175, 55, 0.1);
+  transition: var(--transition-smooth);
+}
+
+.glass-card:hover {
+  border-color: rgba(212, 175, 55, 0.2);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5), 
+              inset 0 1px 0 rgba(255, 255, 255, 0.08),
+              0 0 15px rgba(212, 175, 55, 0.05);
+}
+
+/* Dynamic Overlays */
+.overlay-content {
+  position: absolute;
+  z-index: 5;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 5rem 2rem 8rem;
+  pointer-events: none; /* Let canvas capture drag gestures except inside active components */
+}
+
+.overlay-content > * {
+  pointer-events: auto; /* Re-enable pointer events for UI blocks */
+}
+
+/* Welcome Overlay template */
+.welcome-card {
+  max-width: 500px;
+  text-align: center;
+  margin-bottom: 2rem;
+  animation: float 6s ease-in-out infinite;
+}
+
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  margin-bottom: 1.2rem;
+}
+
+.intro-p {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   LOCKED SCREEN UI
+   ========================================================================== */
+
+.locked-panel {
+  max-width: 480px;
+  width: 90%;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3rem 2rem;
+}
+
+.padlock-wrapper {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  margin-bottom: 1.5rem;
+}
+
+.padlock-3d {
+  width: 100%;
+  height: 100%;
+}
+
+.holo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.25) 0%, rgba(212, 175, 55, 0) 70%);
+  border-radius: 50%;
+  z-index: -1;
+  animation: pulse-glow 2.5s infinite ease-in-out;
+}
+
+.locked-title {
+  font-size: 1.3rem;
+  font-family: var(--font-display);
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+}
+
+.locked-desc {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  font-weight: 300;
+}
+
+.countdown-display {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.countdown-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 8px;
+  padding: 0.8rem;
+  width: 70px;
+}
+
+.countdown-num {
+  font-family: var(--font-sans);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--gold-primary);
+  text-shadow: 0 0 10px var(--gold-glow);
+}
+
+.countdown-unit {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   DAY 1: Photo Masonry Gallery
+   ========================================================================== */
+
+.reveal-content-box {
+  width: 85%;
+  max-width: 1000px;
+  background: var(--bg-card-glass);
+  border: 1px solid var(--border-gold);
+  border-radius: 20px;
+  padding: 3rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5), 0 0 20px rgba(212, 175, 55, 0.05);
+  animation: slideUpFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.scrollable-card {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.gallery-header {
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 2rem;
+  letter-spacing: 0.1em;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.gallery-item {
+  height: 250px;
+  border-radius: 12px;
+  background-size: contain;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 10px 25px rgba(212, 175, 55, 0.15), 0 0 0 1px var(--gold-primary);
+}
+
+.gallery-item-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to top, rgba(5, 5, 14, 0.95) 15%, rgba(5, 5, 14, 0.4) 60%, rgba(5, 5, 14, 0) 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.2rem;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  pointer-events: none;
+}
+
+.gallery-item:hover .gallery-item-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-tag {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  color: var(--gold-primary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+  font-weight: 700;
+}
+
+.gallery-caption {
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  line-height: 1.4;
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   CHAPTER HERO LAYOUT (Shared by Day 1 — Card + Crystal side-by-side)
+   ========================================================================== */
+
+.chapter-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  gap: 80px;
+  position: relative;
+}
+
+.chapter-card-area {
+  flex: 0 0 50%;
+  max-width: 480px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  z-index: 2;
+}
+
+.chapter-card-area .welcome-card,
+.chapter-card-area .countdown-eve-card {
+  width: 100%;
+  margin-bottom: 0;
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5),
+              inset 0 1px 0 rgba(255, 255, 255, 0.08),
+              0 0 30px rgba(212, 175, 55, 0.06);
+}
+
+.chapter-card-area .welcome-card {
+  animation: float 6s ease-in-out infinite;
+}
+
+.chapter-card-area .welcome-card:hover,
+.chapter-card-area .countdown-eve-card:hover {
+  border-color: rgba(212, 175, 55, 0.35);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6),
+              inset 0 1px 0 rgba(255, 255, 255, 0.1),
+              0 0 40px rgba(212, 175, 55, 0.1);
+}
+
+.chapter-crystal-area {
+  flex: 0 0 40%;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 350px;
+  z-index: 1;
+}
+
+/* Golden ambient glow sheet bridging the card edge and crystal */
+.crystal-ambient-glow {
+  position: absolute;
+  left: -80px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.12) 0%, rgba(212, 175, 55, 0.04) 40%, transparent 70%);
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(20px);
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { opacity: 0.6; transform: translateY(-50%) scale(1); }
+  50% { opacity: 1; transform: translateY(-50%) scale(1.15); }
+}
+
+/* ==========================================================================
+   DAY 2: Kinetic Typography & Letter
+   ========================================================================== */
+
+.letter-overlay {
+  width: 80%;
+  max-width: 700px;
+  background: var(--bg-card-glass);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 3.5rem;
+  backdrop-filter: blur(25px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+  animation: slideUpFade 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.letters-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  align-items: center;
+  perspective: 600px;
+  margin-bottom: 2rem;
+}
+
+.kinetic-line {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.kinetic-word {
+  display: flex;
+}
+
+.kinetic-char {
+  display: inline-block;
+  font-family: var(--font-serif);
+  font-size: 1.8rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  transition: transform 0.15s ease, color 0.3s ease;
+  cursor: default;
+}
+
+.kinetic-char.gold {
+  color: var(--gold-primary);
+  font-weight: 700;
+  font-family: var(--font-display);
+}
+
+.kinetic-hint {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-top: 1rem;
+}
+
+/* Desktop only: keep the Day 2 kinetic letter fully within the viewport.
+   On shorter laptop/desktop heights the message box could grow taller than
+   the screen and get clipped (.view-section has overflow:hidden). Capping its
+   height to the viewport — with internal scroll as a fallback — ensures the
+   whole message is reachable without altering layout when it already fits. */
+@media (min-width: 1025px) {
+  .letter-overlay {
+    max-height: calc(100vh - 4rem);
+    overflow-y: auto;
+  }
+}
+
+/* ==========================================================================
+   DAY 3: Polaroid Slide Overlay
+   ========================================================================== */
+
+.slides-overlay-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(88vw, 1280px);
+  max-width: 1280px;
+  z-index: 1002;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  max-height: calc(94vh - 20px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  box-shadow: 0 24px 90px rgba(0, 0, 0, 0.35);
+  border-radius: 28px;
+  background: linear-gradient(160deg, #f8f0e6 0%, #ede0cf 100%);
+  animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* When the book is opened, animation stays the same */
+.slides-overlay-container.book-open {
+  animation: none !important;
+}
+
+/* Backdrop to capture outside clicks/touches when book is open */
+.book-backdrop {
+  display: none !important;
+}
+
+/* Page inner: distribute content with proper spacing */
+.page-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  min-height: 0;
+  justify-content: flex-start;
+}
+
+.slides-card-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.slide-card {
+  width: 100%;
+  margin: 0 1rem;
+  padding: 1.2rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-gold);
+}
+
+.slide-card-img {
+  width: 100%;
+  min-height: 180px;
+  border-radius: 18px;
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
+  margin-bottom: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #f7efe4;
+}
+
+.slide-card-body {
+  text-align: center;
+}
+
+.slide-index {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  color: var(--rose-gold);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.slide-card-body h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+  letter-spacing: 0.05em;
+}
+
+.slide-card-body p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.slide-nav-btn {
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+  border: 1px solid var(--gold-primary);
+  min-width: 110px;
+  height: 42px;
+  padding: 0 1.2rem;
+  border-radius: 24px;
+  color: var(--bg-obsidian);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  transition: var(--transition-smooth);
+  box-shadow: 0 4px 16px rgba(212, 175, 55, 0.3);
+}
+
+.slide-nav-btn:hover {
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-primary) 100%);
+  box-shadow: 0 6px 22px var(--gold-glow);
+  transform: translateY(-2px);
+}
+
+.slide-nav-btn:disabled,
+.slide-nav-btn[disabled] {
+  opacity: 0.35;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Page indicator between the nav buttons */
+.slide-page-indicator {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--gold-primary);
+  min-width: 64px;
+  text-align: center;
+}
+
+.book-spread {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0;
+  z-index: 10;
+  align-items: stretch;
+  flex: 1 1 auto;
+}
+
+.book-spread::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0.8rem;
+  transform: translateX(-50%);
+  width: 6px;
+  height: calc(100% - 1.6rem);
+  background: linear-gradient(180deg, rgba(0,0,0,0.08), rgba(0,0,0,0.02));
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.book-page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 500px;
+  padding: 1.6rem;
+  background: linear-gradient(180deg, #fcf6ec 0%, #f2e6d9 100%);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 24px;
+  box-shadow: 0 26px 90px rgba(0, 0, 0, 0.14);
+  overflow: hidden;
+}
+
+.book-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(circle at top left, rgba(255,255,255,0.28), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(0,0,0,0.04), transparent 22%);
+}
+
+.book-page.left-page {
+  padding-right: 1.6rem;
+}
+
+.book-page.right-page {
+  padding-left: 1.6rem;
+}
+
+.page-number {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--rose-gold);
+  margin-bottom: 0.4rem;
+  display: block;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.left-page .playfair {
+  font-size: 2rem;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.2rem;
+  color: #3d2f24;
+}
+
+.page-copy {
+  font-family: var(--font-sans);
+  color: #4f4238;
+  line-height: 1.5;
+  font-size: 0.8rem;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+
+.book-page.right-page .slide-card-img {
+  width: 100%;
+  height: 280px;
+  flex-shrink: 0;
+  margin-bottom: 1rem;
+  border-radius: 18px;
+  box-shadow: inset 0 0 26px rgba(0, 0, 0, 0.08);
+}
+
+/* Left page polaroid-style photo — sized to fit with text */
+.left-page-img {
+  width: 100%;
+  height: 280px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background-size: contain;
+  background-position: center center;
+  background-repeat: no-repeat;
+  margin: 0 0 1rem 0;
+  border: 4px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14), 2px 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Left page title — larger on the expanded page */
+.left-page .playfair {
+  font-size: 1.4rem;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  margin-bottom: 0.5rem;
+  color: #3d2f24;
+  flex-shrink: 0;
+}
+
+.slide-card-body {
+  padding-top: 0;
+  text-align: left;
+  flex-shrink: 0;
+  flex: 1 1 auto;
+}
+
+.slide-card-body h4 {
+  font-size: 1.3rem;
+  color: #3c2f25;
+  margin-bottom: 0.6rem;
+  margin-top: 0;
+  flex-shrink: 0;
+  line-height: 1.2;
+}
+
+.slide-card-body p {
+  color: #4d4239;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+.slides-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  flex-shrink: 0;
+  padding-top: 0.8rem;
+  margin-top: auto;
+  border-top: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.slides-nav .slide-page-indicator {
+  flex: 1 1 auto;
+}
+
+/* Mobile: navigation buttons span the width and stay clearly tappable */
+@media (max-width: 900px) {
+  .slides-nav {
+    position: relative;
+    bottom: 0;
+    margin-top: 1rem;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    max-width: 760px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 0.4rem;
+    gap: 0.6rem;
+  }
+
+  .slide-nav-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    height: 52px;
+    border-radius: 26px;
+    font-size: 0.85rem;
+  }
+
+  .slides-nav .slide-page-indicator {
+    flex: 0 0 auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .book-spread {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    width: 100%;
+    padding: 0;
+    max-width: 100%;
+  }
+
+  /* On mobile, show only the richer right page (full memory) so the book
+     fits cleanly on screen without duplicating the photo. */
+  .book-page.left-page {
+    display: none;
+  }
+
+  .book-spread::before {
+    display: none;
+  }
+
+  .book-page {
+    height: auto;
+    min-height: 520px;
+    padding: 1.5rem;
+  }
+
+  .book-page.right-page {
+    padding-left: 1.5rem;
+  }
+
+  /* On a single column the image stays properly sized */
+  .book-page.right-page .slide-card-img {
+    height: 240px;
+    flex-shrink: 0;
+  }
+
+  .slide-card-body h4 {
+    font-size: 1.3rem;
+  }
+}
+
+/* ==========================================================================
+   DAY 4: Celestial Star Details
+   ========================================================================== */
+
+.star-card-detail {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 420px;
+  z-index: 10;
+  text-align: center;
+  padding: 2.2rem;
+  animation: slideUpFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.close-star-btn {
+  position: absolute;
+  top: 1rem;
+  right: 1.2rem;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+.close-star-btn:hover {
+  color: var(--gold-primary);
+}
+
+/* Mobile backdrop for centered modal card */
+.star-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9998;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease;
+}
+.star-modal-backdrop.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.star-accent-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(212, 175, 55, 0.1);
+  border: 1px solid var(--gold-primary);
+  color: var(--gold-primary);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+}
+
+#star-desc-text {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   DAY 5: Eve Countdown & Cake Blow Out
+   ========================================================================== */
+
+.countdown-eve-card {
+  max-width: 450px;
+  width: 90%;
+  text-align: center;
+}
+
+.ticking-clock {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--gold-primary);
+  text-shadow: 0 0 15px var(--gold-glow);
+  margin: 1.5rem 0 2rem;
+  letter-spacing: 0.05em;
+  font-feature-settings: "tnum";
+}
+
+.gold-pulse-btn {
+  background: linear-gradient(135deg, var(--gold-primary) 0%, var(--gold-dark) 100%);
+  border: none;
+  border-radius: 30px;
+  padding: 0.8rem 1.8rem;
+  color: var(--bg-obsidian);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+  transition: var(--transition-smooth);
+  animation: pulse-glow-btn 2s infinite ease-in-out;
+}
+
+.gold-pulse-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.5);
+  background: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold-primary) 100%);
+}
+
+.cake-overlay {
+  position: absolute;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 450px;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.instruction-card {
+  text-align: center;
+  padding: 1.5rem;
+  border: 1px solid var(--border-gold);
+}
+
+.instruction-card h3 {
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.4rem;
+}
+
+.instruction-card p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+/* ==========================================================================
+   DAY 6: The Grand Finale
+   ========================================================================== */
+
+.grand-finale-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 90%;
+  max-width: 1000px;
+  height: 90%;
+  justify-content: space-between;
+  animation: fade-in 1.5s ease;
+}
+
+.glowing-header {
+  text-align: center;
+}
+
+.birthday-title {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.4rem;
+  filter: drop-shadow(0 0 15px var(--gold-glow));
+}
+
+.grand-subtitle {
+  font-size: 0.8rem;
+  letter-spacing: 0.4em;
+  color: var(--rose-gold);
+  font-weight: 600;
+}
+
+.finale-layout {
+  display: flex;
+  gap: 2rem;
+  width: 100%;
+  margin-top: 1.5rem;
+  flex-grow: 1;
+  max-height: 60vh;
+}
+
+.final-letter-card {
+  flex: 3;
+  border: 1px solid var(--border-gold);
+  display: flex;
+  flex-direction: column;
+}
+
+.letter-title {
+  font-size: 1.4rem;
+  margin-bottom: 1.2rem;
+  letter-spacing: 0.05em;
+}
+
+.letter-body {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #e0e0ea;
+  overflow-y: auto;
+  padding-right: 0.8rem;
+  flex-grow: 1;
+  font-weight: 300;
+}
+
+.letter-body p {
+  margin-bottom: 1.2rem;
+}
+
+.letter-sign {
+  font-family: var(--font-display);
+  color: var(--gold-primary);
+  margin-top: 1.5rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.collage-dashboard {
+  flex: 2;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.collage-item {
+  background: var(--bg-card-glass);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  cursor: pointer;
+  transition: var(--transition-bounce);
+  backdrop-filter: blur(10px);
+}
+
+.collage-item:hover {
+  border-color: var(--gold-primary);
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px var(--gold-glow);
+}
+
+.collage-icon {
+  font-size: 1.5rem;
+  color: var(--gold-primary);
+  margin-bottom: 0.5rem;
+  transition: transform 0.4s ease;
+}
+
+.collage-item:hover .collage-icon {
+  transform: scale(1.2) rotate(5deg);
+}
+
+.collage-item span {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* Closing memory photographs in the grand finale */
+.finale-photo-strip {
+  display: flex;
+  gap: 1.5rem;
+  width: 100%;
+  margin-top: 1.5rem;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.finale-photo {
+  flex: 1 1 0;
+  max-width: 260px;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.08);
+  transition: var(--transition-smooth);
+}
+
+.finale-photo:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold-primary);
+  box-shadow: 0 16px 38px var(--gold-glow), inset 0 1px 1px rgba(255, 255, 255, 0.12);
+}
+
+/* Desktop only: keep the closing photos fully within the viewport.
+   The added photo strip plus the finale layout could exceed the wrapper's
+   height and get clipped by .view-section (overflow:hidden). Reserving room
+   for the strip — the letter body already scrolls, so no copy is lost. */
+@media (min-width: 1025px) {
+  .finale-layout {
+    max-height: 50vh;
+  }
+
+  .finale-photo-strip {
+    margin-top: 1.2rem;
+  }
+
+  .finale-photo {
+    max-width: 240px;
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* ==========================================================================
+   Debug Date Bypass Panel Styling
+   ========================================================================== */
+
+.debug-panel-container {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 1000;
+}
+
+.debug-toggle {
+  background: rgba(13, 13, 27, 0.8);
+  border: 1px solid var(--border-glass);
+  color: var(--text-secondary);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  transition: var(--transition-smooth);
+}
+
+.debug-toggle:hover {
+  color: var(--gold-primary);
+  border-color: var(--gold-primary);
+  transform: rotate(45deg);
+}
+
+.debug-content {
+  position: absolute;
+  bottom: 50px;
+  right: 0;
+  width: 280px;
+  background: rgba(13, 13, 27, 0.95);
+  border: 1px solid var(--border-gold);
+  border-radius: 12px;
+  padding: 1.2rem;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  animation: slideUpFade 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.debug-content.hidden {
+  display: none !important;
+}
+
+.debug-content h4 {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--gold-primary);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 0.4rem;
+}
+
+.debug-content p {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.debug-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+}
+
+.debug-day-btn {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+  padding: 0.4rem;
+  color: var(--text-primary);
+  font-size: 0.65rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.debug-day-btn:hover {
+  background: rgba(212, 175, 55, 0.15);
+  border-color: var(--gold-primary);
+  color: var(--gold-bright);
+}
+
+.debug-day-btn.active-sim {
+  background: var(--gold-primary);
+  color: var(--bg-obsidian);
+  border-color: var(--gold-primary);
+  font-weight: 600;
+}
+
+.debug-status {
+  font-size: 0.65rem;
+  color: var(--text-secondary);
+}
+
+.debug-status span {
+  color: var(--gold-primary);
+  font-weight: 600;
+}
+
+.debug-reset-btn {
+  background: #aa3a3a;
+  border: none;
+  border-radius: 4px;
+  padding: 0.4rem;
+  color: white;
+  font-size: 0.65rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  text-transform: uppercase;
+}
+
+.debug-reset-btn:hover {
+  background: #c24646;
+}
+
+/* ==========================================================================
+   CSS Animations
+   ========================================================================== */
+
+@keyframes logo-glow {
+  0%, 100% { text-shadow: 0 0 10px rgba(255, 255, 255, 0.1); }
+  50% { text-shadow: 0 0 25px rgba(212, 175, 55, 0.5); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
+}
+
+@keyframes pulse-glow-btn {
+  0%, 100% { box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3); }
+  50% { box-shadow: 0 4px 25px rgba(212, 175, 55, 0.6); }
+}
+
+@keyframes soundWave {
+  to { transform: scaleY(1); }
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUpFadeCenter {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes bottomSheetSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.animate-bounce-slow {
+  animation: bounce-slow 4s ease-in-out infinite;
+}
+
+.animate-fade-in {
+  animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ==========================================================================
+   Responsive Media Queries
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .timeline-nav {
+    left: 2rem;
+  }
+  
+  .overlay-content {
+    padding-left: 6rem;
+  }
+
+  /* Tablet: crystal slightly above and beside card */
+  .chapter-layout {
+    gap: 40px;
+  }
+
+  .chapter-card-area {
+    flex: 0 0 50%;
+    max-width: 380px;
+  }
+
+  .chapter-card-area .welcome-card {
+    padding: 1.8rem;
+  }
+
+  .chapter-crystal-area {
+    flex: 0 0 38%;
+    min-height: 300px;
+  }
+
+  .crystal-ambient-glow {
+    left: -60px;
+    width: 150px;
+    height: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .view-section {
+    height: 100dvh;
+  }
+
+  .timeline-nav {
+    left: 50%;
+    top: auto;
+    bottom: 1.5rem;
+    transform: translateX(-50%);
+    flex-direction: row;
+    height: auto;
+    width: 90%;
+    max-width: 450px;
+  }
+  
+  .timeline-line {
+    width: 100%;
+    height: 2px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  
+  .timeline-progress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(to right, var(--gold-primary), var(--rose-gold));
+  }
+  
+  .timeline-nodes-container {
+    flex-direction: row;
+    width: 100%;
+  }
+  
+  .node-label {
+    left: 50%;
+    top: -45px;
+    transform: translateX(-50%) translateY(10px);
+  }
+  
+  .timeline-node:hover .node-label {
+    transform: translateX(-50%) translateY(0);
+  }
+  
+  .overlay-content {
+    padding: 2.5rem 1rem 4rem 1rem;
+    height: 100dvh;
+  }
+  
+  .welcome-card {
+    padding: 20px 24px;
+  }
+
+  .section-title {
+    font-size: clamp(22px, 5vw, 32px);
+    letter-spacing: 0.1em;
+    margin-bottom: 0.5rem;
+  }
+
+  .intro-p {
+    font-size: clamp(14px, 3.5vw, 18px);
+    line-height: 1.6;
+  }
+
+  /* Mobile: card above, 3D below */
+  .chapter-layout {
+    flex-direction: column;
+    gap: 28px;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+  }
+
+  .chapter-card-area {
+    flex: 0 0 auto;
+    width: min(92vw, 420px);
+    max-height: 30dvh;
+    justify-content: center;
+  }
+
+  .chapter-card-area .welcome-card,
+  .chapter-card-area .countdown-eve-card {
+    padding: 20px 24px;
+    animation: none;
+  }
+
+  .chapter-crystal-area {
+    flex: 1 1 auto;
+    width: clamp(240px, 70vw, 360px);
+    min-height: 120px;
+    max-height: 48dvh;
+    position: relative;
+  }
+
+  .chapter-crystal-area::before {
+    content: 'Tap to interact';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-primary);
+    opacity: 0;
+    animation: tapHintFade 2.5s ease 1s forwards;
+    white-space: nowrap;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  @keyframes tapHintFade {
+    0% { opacity: 0; transform: translateX(-50%) translateY(4px); }
+    100% { opacity: 0.7; transform: translateX(-50%) translateY(0); }
+  }
+
+  .crystal-ambient-glow {
+    left: 50%;
+    top: auto;
+    bottom: -20px;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 80px;
+    background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.12) 0%, transparent 70%);
+    animation: glowPulseMobile 3s ease-in-out infinite;
+  }
+
+  @keyframes glowPulseMobile {
+    0%, 100% { opacity: 0.5; transform: translateX(-50%) scale(1); }
+    50% { opacity: 0.9; transform: translateX(-50%) scale(1.1); }
+  }
+  
+  .reveal-content-box {
+    width: 95%;
+    padding: 1.2rem;
+  }
+
+  .gallery-header {
+    font-size: 1.3rem;
+    margin-bottom: 1.2rem;
+  }
+  
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 0.8rem;
+  }
+  
+  .gallery-item {
+    height: 130px;
+  }
+  
+  .kinetic-char {
+    font-size: 1.1rem;
+  }
+  
+  .letter-overlay {
+    width: 95%;
+    padding: 1.5rem;
+  }
+
+  .letters-container {
+    gap: 0.6rem;
+  }
+
+  .kinetic-line {
+    gap: 0.25rem;
+  }
+
+  .slides-overlay-container {
+    width: min(97vw, 900px);
+    max-width: 900px;
+    padding: 1.2rem 1rem;
+    gap: 1rem;
+  }
+
+  .slides-overlay-container.book-open {
+    width: min(97vw, 900px);
+    max-width: 900px;
+    padding: 1.2rem 1rem;
+    gap: 1rem;
+  }
+
+  .book-page {
+    height: auto;
+    min-height: 560px;
+    padding: 1.6rem;
+  }
+
+  .book-spread {
+    gap: 1.8rem;
+  }
+
+  .book-page.right-page .slide-card-img {
+    height: 240px;
+  }
+
+  .slide-card {
+    padding: 1rem;
+  }
+
+  .slide-card-img {
+    height: auto;
+    background-size: contain;
+  }
+
+  .slide-card-body h4 {
+    font-size: 1.25rem;
+  }
+
+  .slide-card-body p {
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .slide-card-body {
+    text-align: left;
+  }
+
+  /* -- Mobile star card as centered modal overlay -- */
+  .star-card-detail {
+    position: fixed !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    width: calc(100vw - 32px);
+    max-width: 420px;
+    min-width: 300px;
+    max-height: 70vh;
+    margin: 0;
+    overflow-y: auto;
+    z-index: 9999;
+    height: auto;
+    padding: 24px;
+    text-align: center;
+  }
+
+  /* Header: badge left, close right */
+  .star-card-detail .star-accent-badge {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    width: 88%;
+    margin-bottom: 16px;
+    padding-right: 32px;
+  }
+
+  .close-star-btn {
+    position: absolute;
+    margin-top: 10px;
+    /* right: 24px; */
+    font-size: 1.2rem;
+    z-index: 1;
+  }
+
+  #star-name-text {
+    font-size: 18px;
+    text-align: left;
+  }
+
+  #star-desc-text {
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .ticking-clock {
+    font-size: 2rem;
+    margin: 1rem 0 1.5rem;
+  }
+
+  .gold-pulse-btn {
+    padding: 0.6rem 1.4rem;
+    font-size: 0.72rem;
+  }
+
+  .cake-overlay {
+    top: 5%;
+    max-width: 350px;
+  }
+
+  .cake-overlay .instruction-card {
+    padding: 1.2rem;
+  }
+
+  .birthday-title {
+    font-size: 2rem;
+  }
+
+  .glowing-header .grand-subtitle {
+    font-size: 0.7rem;
+  }
+  
+  .finale-layout {
+    flex-direction: column;
+    max-height: none;
+    overflow-y: auto;
+    gap: 1rem;
+  }
+  
+  .final-letter-card {
+    flex: none;
+    max-height: 35vh;
+  }
+
+  .final-letter-card .letter-body p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+  
+  .collage-dashboard {
+    flex: none;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .collage-item {
+    padding: 0.6rem;
+  }
+
+  .finale-photo-strip {
+    margin-top: 1rem;
+    gap: 1rem;
+  }
+
+  .finale-photo {
+    max-width: 220px;
+  }
+
+  .collage-item .stat-value {
+    font-size: 1.2rem;
+  }
+
+  .collage-item .stat-label {
+    font-size: 0.55rem;
+  }
+  
+  .audio-btn {
+    top: 1rem;
+    right: 1rem;
+    padding: 0.4rem 0.8rem;
+  }
+  
+  .debug-panel-container {
+    bottom: auto;
+    top: 1rem;
+    left: 1rem;
+    right: auto;
+  }
+  
+  .debug-content {
+    bottom: auto;
+    top: 50px;
+    left: 0;
+    right: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .view-section {
+    height: 100dvh;
+  }
+
+  .overlay-content {
+    padding: 2rem 0.8rem 3.5rem 0.8rem;
+    height: 100dvh;
+  }
+
+  .chapter-layout {
+    gap: 24px;
+  }
+
+  .chapter-card-area {
+    width: min(92vw, 400px);
+    max-height: 28dvh;
+  }
+
+  .chapter-card-area .welcome-card,
+  .chapter-card-area .countdown-eve-card {
+    padding: 16px 20px;
+  }
+
+  .section-title {
+    font-size: clamp(20px, 5vw, 28px);
+    letter-spacing: 0.08em;
+    margin-bottom: 0.4rem;
+  }
+
+  .intro-p {
+    font-size: clamp(13px, 3.5vw, 16px);
+    line-height: 1.5;
+  }
+
+  .chapter-crystal-area {
+    width: clamp(200px, 65vw, 300px);
+    min-height: 100px;
+    max-height: 42dvh;
+  }
+
+  .crystal-ambient-glow {
+    bottom: -15px;
+    width: 100px;
+    height: 60px;
+  }
+
+  .slides-overlay-container {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 28px);
+    padding: 1rem;
+    gap: 0.8rem;
+  }
+
+  .slides-overlay-container.book-open {
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    max-height: calc(100dvh - 28px);
+    padding: 1rem;
+    gap: 0.8rem;
+  }
+
+  .book-page {
+    height: auto;
+    min-height: 460px;
+    padding: 1.1rem;
+  }
+
+  .book-page.right-page .slide-card-img {
+    height: 200px;
+    flex-shrink: 0;
+  }
+
+  .slide-card-body h4 {
+    font-size: 1rem;
+  }
+
+  .star-card-detail {
+    padding: 20px;
+    max-height: 70vh;
+  }
+
+  .star-card-detail .star-accent-badge {
+    margin-bottom: 12px;
+    padding-right: 28px;
+  }
+
+  .close-star-btn {
+    top: 18px;
+    right: 20px;
+  }
+
+  #star-name-text {
+    font-size: 17px;
+  }
+
+  #star-desc-text {
+    font-size: 14px;
+  }
+
+  .ticking-clock {
+    font-size: 1.6rem;
+  }
+
+  .gold-pulse-btn {
+    padding: 0.5rem 1.2rem;
+    font-size: 0.65rem;
+  }
+
+  .cake-overlay {
+    max-width: 300px;
+  }
+
+  .kinetic-char {
+    font-size: 0.95rem;
+  }
+
+  .letter-overlay {
+    padding: 1.2rem;
+  }
+
+  .reveal-content-box {
+    padding: 1rem;
+  }
+
+  .gallery-header {
+    font-size: 1.1rem;
+  }
+
+  .gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(90px, 1fr));
+    gap: 0.6rem;
+  }
+
+  .gallery-item {
+    height: 100px;
+  }
+
+  .birthday-title {
+    font-size: 1.6rem;
+  }
+
+  .final-letter-card {
+    max-height: 30vh;
+  }
+
+  .finale-photo-strip {
+    gap: 0.7rem;
+  }
+
+  .finale-photo {
+    max-width: 160px;
+    aspect-ratio: 4 / 3;
+  }
+
+  .collage-dashboard {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .countdown-num {
+    font-size: 1rem;
+  }
+
+  .countdown-item {
+    width: 50px;
+    padding: 0.4rem;
+  }
+}
