@@ -441,9 +441,15 @@ function toggleAudio() {
     initAudioSynth();
   }
 
+  const songEl = document.getElementById('soundtrack-song');
+
   if (AppState.audioPlaying) {
     // Mute
     AppState.audioSynth.gainNode.gain.setTargetAtTime(0, AppState.audioContext.currentTime, 0.5);
+    // Pause the soundtrack song
+    if (songEl) {
+      songEl.pause();
+    }
     btn.classList.remove('audio-playing');
     btn.querySelector('.visualizer-text').textContent = 'SOUND OFF';
     AppState.audioPlaying = false;
@@ -453,10 +459,17 @@ function toggleAudio() {
       AppState.audioContext.resume();
     }
     AppState.audioSynth.gainNode.gain.setTargetAtTime(0.35, AppState.audioContext.currentTime, 0.5);
+    // Play the soundtrack song
+    if (songEl) {
+      const playPromise = songEl.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {});
+      }
+    }
     btn.classList.add('audio-playing');
     btn.querySelector('.visualizer-text').textContent = 'SOUND ON';
     AppState.audioPlaying = true;
-    
+
     // Trigger initial pad trigger
     playSynthesizedChord();
   }
